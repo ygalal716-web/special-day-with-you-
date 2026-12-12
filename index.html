@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Got a Mail! — 12/12 Special</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen selection:bg-[#7d1b2d] selection:text-[#f7f1e3]">
+
+  <!-- فلتر حواف الورق الممزقة -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="deckle-edge" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- زر التخصيص المخفي أعلى اليمين -->
+  <button
+    id="customizeBtn"
+    title="تخصيص البطاقة"
+    class="fixed top-4 right-4 z-50 w-9 h-9 rounded-full bg-black/35 hover:bg-black/60 border border-[#f7f1e3]/20 text-[#f7f1e3]/75 hover:text-[#f7f1e3] flex items-center justify-center backdrop-blur-md transition-all"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </svg>
+  </button>
+
+  <!-- الشاشة الأولى: الظرف المغلق -->
+  <section id="closedScreen" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 overflow-hidden">
+    <div class="flex flex-col items-center justify-center z-10 -mt-6">
+      <p class="font-handwriting text-[26px] tracking-wide text-[#f7f1e3] mb-5 animate-float select-none">
+        open me!
+      </p>
+
+      <div id="envelopeTrigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open envelope">
+        <div class="envelope-card">
+          <div class="envelope-left-flap"></div>
+          <div class="envelope-right-flap"></div>
+          <div class="envelope-bottom-flap"></div>
+          <div class="envelope-top-flap"></div>
+
+          <div class="wax-seal-gold">
+            <svg viewBox="0 0 32 32" class="w-5 h-5 text-[#6e480c]" fill="currentColor">
+              <path d="M16 5c-2.5 0-4.5 1.8-4.5 4.2 0 1.4.7 2.6 1.8 3.4-1.4.4-2.4 1.6-2.4 3.1 0 1.8 1.5 3.3 3.3 3.3h.8v7.5h2V19h.8c1.8 0 3.3-1.5 3.3-3.3 0-1.5-1-2.7-2.4-3.1 1.1-.8 1.8-2 1.8-3.4C20.5 6.8 18.5 5 16 5zm0 2.2c1.2 0 2.2.9 2.2 2s-1 2-2.2 2-2.2-.9-2.2-2 1-2 2.2-2z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- زوايا الورود السفلية -->
+    <div id="cornerVineLeft" class="pointer-events-none fixed bottom-0 left-0 w-24 h-20 z-10 opacity-90"></div>
+    <div id="cornerVineRight" class="pointer-events-none fixed bottom-0 right-0 w-24 h-20 z-10 opacity-90 transform scale-x-[-1]"></div>
+  </section>
+
+  <!-- الشاشة الثانية: المحتوى الكامل بعد فتح الظرف -->
+  <main id="openedContent" class="hidden relative w-full max-w-[440px] mx-auto min-h-screen overflow-hidden pb-16">
+    
+    <!-- الإطار النباتي الجانبي -->
+    <div id="leftVineBorder" class="pointer-events-none absolute top-0 bottom-0 left-0 w-[34px] z-20 overflow-hidden"></div>
+    <div id="rightVineBorder" class="pointer-events-none absolute top-0 bottom-0 right-0 w-[34px] z-20 overflow-hidden transform scale-x-[-1]"></div>
+
+    <!-- القسم الأول: الاسم والصور داخل الظرف -->
+    <section class="relative z-10 pt-16 pb-10 px-9 text-center reveal-section">
+      <p id="displaySubtitleTop" class="text-[11px] uppercase tracking-[0.22em] text-[#e8dcc8]/90 font-medium mb-1">
+        TO THE MY BEAUTIFUL GIRL!
+      </p>
+
+      <h1 id="displayName" class="font-script text-[74px] leading-[1.05] text-[#f7f1e3] drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] my-1">
+        KOKTY
+      </h1>
+
+      <p id="displayOccasion" class="text-[11px] uppercase tracking-[0.24em] text-[#e8dcc8]/90 font-medium mt-1 mb-8">
+        12/12 —  HAPPY SPECIAL DAY, LOVE
+      </p>
+
+      <!-- جيب الظرف المفتوح -->
+      <div class="open-pocket-container my-2">
+        <div class="open-pocket-back"></div>
+
+        <div class="polaroid-in-pocket polaroid-left">
+          <div class="w-full h-[126px] overflow-hidden bg-neutral-200">
+            <img
+              id="pocketImg1"
+              src="./picture/1.jpeg"
+              alt="Memory 1"
+              class="w-full h-full object-cover grayscale contrast-110"
+            />
+          </div>
+        </div>
+
+        <div class="polaroid-in-pocket polaroid-right">
+          <div class="w-full h-[126px] overflow-hidden bg-neutral-200">
+            <img
+              id="pocketImg2"
+              src="./picture/2.jpeg"
+              alt="Memory 2"
+              class="w-full h-full object-cover grayscale contrast-110"
+            />
+          </div>
+        </div>
+
+        <div class="open-pocket-front"></div>
+      </div>
+
+      <!-- زر I LOVE U -->
+      <div class="mt-9">
+        <button
+          id="loveBtn"
+          class="love-pill-btn px-10 py-3 rounded-full text-[11px] uppercase font-medium cursor-pointer"
+        >
+          I LOVE U
+        </button>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: ورقة الرسالة بالخط الذهبي والختم القلبي -->
+    <section id="letterSection" class="relative z-10 py-14 px-10 reveal-section">
+      <div class="heart-wax-seal" aria-hidden="true">
+        <svg viewBox="0 0 100 92" class="w-full h-full">
+          <defs>
+            <radialGradient id="redWaxGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#b92b3b"/>
+              <stop offset="55%" stop-color="#7c111e"/>
+              <stop offset="100%" stop-color="#48060e"/>
+            </radialGradient>
+            <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e05666" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#3a040a" stop-opacity="0.8"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 88 C46 85, 8 58, 6 31 C4 14, 18 4, 32 6 C41 7, 47 13, 50 19 C53 13, 59 7, 68 6 C82 4, 96 14, 94 31 C92 58, 54 85, 50 88 Z"
+                fill="url(#redWaxGrad)" stroke="url(#rimHighlight)" stroke-width="3.5"/>
+          <path d="M50 75 C47 72, 18 51, 17 31 C16 19, 25 13, 35 14 C42 15, 47 20, 50 25 C53 20, 58 15, 65 14 C75 13, 84 19, 83 31 C82 51, 53 72, 50 75 Z"
+                fill="none" stroke="#42050c" stroke-width="2.5" opacity="0.75"/>
+          <path d="M24 22 C27 16, 34 15, 39 17" fill="none" stroke="#f28b96" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <div class="letter-paper-wrapper">
+        <div class="letter-paper-bg"></div>
+        <div class="letter-paper-content text-center">
+          <h2 id="displayLetterTitle" class="gold-letter-heading text-[18px] mb-3.5 tracking-wide">
+            To my fav babyyy,
+          </h2>
+
+          <p id="displayLetterBody" class="gold-letter-body text-[13.5px] leading-[1.82] whitespace-pre-line">On this special 12/12 day, I just want to remind you how much you mean to me. Thank you for all the happiness, comfort, and laughter you bring into my life every single day. Having you by my side is truly the greatest blessing, and I am endlessly grateful for every moment we share. You are my best friend, my safe place, and the person I want to celebrate every date and every year with. I love you so much, habibty, and I can't imagine my life without you.
+You are my sweetheart!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: ألبوم الصور المفضلة -->
+    <section class="relative z-10 pt-8 pb-12 px-9 reveal-section">
+      <div class="text-left pl-3 mb-5">
+        <h2 class="text-[20px] leading-[1.3] tracking-[0.14em] uppercase text-[#f7f1e3] font-normal">
+          MY FAV PICS<br/>OF YOU
+        </h2>
+      </div>
+
+      <div class="relative w-full h-[540px]">
+        <div class="gallery-polaroid absolute top-0 right-1 w-[162px] rotate-[5deg] z-10">
+          <div class="w-full h-[175px] overflow-hidden bg-neutral-200">
+            <img id="favImg1" src="./picture/5.jpeg" alt="Fav 1" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div class="gallery-polaroid absolute top-[88px] left-1 w-[168px] -rotate-[5deg] z-20">
+          <div class="w-full h-[182px] overflow-hidden bg-neutral-200">
+            <img id="favImg2" src="./picture/4 (2).jpeg" alt="Fav 2" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div class="gallery-polaroid absolute bottom-[34px] right-1 w-[165px] rotate-[4deg] z-10">
+          <div class="w-full h-[178px] overflow-hidden bg-neutral-200">
+            <img id="favImg3" src="./picture/3.jpeg" alt="Fav 3" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div class="gallery-polaroid absolute bottom-0 left-1 w-[162px] -rotate-[4deg] z-20">
+          <div class="w-full h-[172px] overflow-hidden bg-neutral-200">
+            <img id="favImg4" src="./picture/6.jpeg" alt="Fav 4" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تعديل النصوص والصور -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#2a060d] border border-[#f7f1e3]/20 text-[#f7f1e3] w-full max-w-md rounded-2xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#f7f1e3]/15 pb-3 mb-4">
+        <h3 class="text-lg font-semibold tracking-wide">تخصيص البطاقة</h3>
+        <button id="closeModalBtn" class="text-[#f7f1e3]/70 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-3.5 text-sm font-sans" dir="rtl">
+        <div>
+          <label class="block text-xs text-[#f7f1e3]/75 mb-1">الاسم (يظهر بخط كبير):</label>
+          <input id="inputName" type="text" value="Sara" class="w-full px-3 py-2 rounded-lg bg-black/35 border border-[#f7f1e3]/20 text-white focus:outline-none focus:border-[#e6be6a]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#f7f1e3]/75 mb-1">العنوان العلوي:</label>
+          <input id="inputSubTop" type="text" value="TO THE MOST BEAUTIFUL GIRL!" class="w-full px-3 py-2 rounded-lg bg-black/35 border border-[#f7f1e3]/20 text-white focus:outline-none focus:border-[#e6be6a]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#f7f1e3]/75 mb-1">المناسبة (أسفل الاسم):</label>
+          <input id="inputOccasion" type="text" value="12/12 — SPECIAL DAY, LOVE" class="w-full px-3 py-2 rounded-lg bg-black/35 border border-[#f7f1e3]/20 text-white focus:outline-none focus:border-[#e6be6a]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#f7f1e3]/75 mb-1">عنوان الرسالة:</label>
+          <input id="inputLetterTitle" type="text" value="To my favorite person," class="w-full px-3 py-2 rounded-lg bg-black/35 border border-[#f7f1e3]/20 text-white focus:outline-none focus:border-[#e6be6a]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#f7f1e3]/75 mb-1">نص الرسالة:</label>
+          <textarea id="inputLetterBody" rows="5" class="w-full px-3 py-2 rounded-lg bg-black/35 border border-[#f7f1e3]/20 text-white focus:outline-none focus:border-[#e6be6a]">On this special 12/12 day, I just want to remind you how much you mean to me. Thank you for all the happiness, comfort, and laughter you bring into my life every single day. Having you by my side is truly the greatest blessing, and I am endlessly grateful for every moment we share. You are my best friend, my safe place, and the person I want to celebrate every date and every year with. I love you so much, habibty, and I can't imagine my life without you.
+You are my sweetheart!</textarea>
+        </div>
+
+        <div class="pt-2 border-t border-[#f7f1e3]/15">
+          <p class="text-xs text-[#e6be6a] mb-2">تغيير الصور (اختر من جهازك):</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="block bg-black/30 p-2 rounded-lg border border-[#f7f1e3]/15 cursor-pointer hover:bg-black/50">
+              <span>صورة الظرف 1</span>
+              <input type="file" accept="image/*" data-target="pocketImg1" class="img-upload-input hidden" />
+            </label>
+            <label class="block bg-black/30 p-2 rounded-lg border border-[#f7f1e3]/15 cursor-pointer hover:bg-black/50">
+              <span>صورة الظرف 2</span>
+              <input type="file" accept="image/*" data-target="pocketImg2" class="img-upload-input hidden" />
+            </label>
+            <label class="block bg-black/30 p-2 rounded-lg border border-[#f7f1e3]/15 cursor-pointer hover:bg-black/50">
+              <span>صورة الألبوم 1</span>
+              <input type="file" accept="image/*" data-target="favImg1" class="img-upload-input hidden" />
+            </label>
+            <label class="block bg-black/30 p-2 rounded-lg border border-[#f7f1e3]/15 cursor-pointer hover:bg-black/50">
+              <span>صورة الألبوم 2</span>
+              <input type="file" accept="image/*" data-target="favImg2" class="img-upload-input hidden" />
+            </label>
+            <label class="block bg-black/30 p-2 rounded-lg border border-[#f7f1e3]/15 cursor-pointer hover:bg-black/50">
+              <span>صورة الألبوم 3</span>
+              <input type="file" accept="image/*" data-target="favImg3" class="img-upload-input hidden" />
+            </label>
+            <label class="block bg-black/30 p-2 rounded-lg border border-[#f7f1e3]/15 cursor-pointer hover:bg-black/50">
+              <span>صورة الألبوم 4</span>
+              <input type="file" accept="image/*" data-target="favImg4" class="img-upload-input hidden" />
+            </label>
+          </div>
+        </div>
+
+        <button id="saveCustomizeBtn" class="w-full py-2.5 mt-2 rounded-xl bg-[#e6be6a] text-[#2a060d] font-bold hover:bg-[#f0cc7d] transition">
+          حفظ وتطبيق التعديلات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

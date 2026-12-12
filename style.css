@@ -1,0 +1,315 @@
+:root {
+  --bg-burgundy: #3b0811;
+  --bg-burgundy-dark: #28040b;
+  --cream-paper: #f7f1e3;
+  --envelope-light: #f6eedb;
+  --envelope-shade: #eadbc0;
+  --envelope-pocket: #f2e4ca;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-burgundy);
+  color: var(--cream-paper);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
+}
+
+.font-script {
+  font-family: 'Alex Brush', cursive;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* الظرف المغلق */
+.envelope-wrapper {
+  perspective: 1000px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.03) translateY(-3px);
+}
+
+.envelope-card {
+  position: relative;
+  width: 260px;
+  height: 175px;
+  background: linear-gradient(145deg, #f9f3e6 0%, #ede0c6 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 0 18px rgba(186, 160, 118, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.envelope-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(130, 100, 60, 0.06) 1px, transparent 0);
+  background-size: 6px 6px;
+  pointer-events: none;
+}
+
+.envelope-left-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(226, 209, 178, 0.55), rgba(244, 234, 214, 0.2));
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  z-index: 1;
+}
+
+.envelope-right-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(222, 204, 172, 0.6), rgba(244, 234, 214, 0.2));
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  z-index: 1;
+}
+
+.envelope-bottom-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #eadbc0 0%, #f5ebd7 85%);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  box-shadow: 0 -2px 6px rgba(90, 65, 35, 0.12);
+  z-index: 2;
+}
+
+.envelope-top-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #faf4e8 0%, #ead9ba 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  filter: drop-shadow(0 4px 5px rgba(65, 42, 18, 0.22));
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.envelope-opened .envelope-top-flap {
+  transform: rotateX(180deg);
+}
+
+/* الختم الشمعي الذهبي */
+.wax-seal-gold {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #e6be6a 0%, #c49234 55%, #8f6319 100%);
+  box-shadow:
+    0 4px 8px rgba(45, 25, 5, 0.45),
+    inset 0 2px 3px rgba(255, 240, 195, 0.65),
+    inset 0 -2px 4px rgba(85, 52, 10, 0.6);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.wax-seal-gold::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(112, 74, 16, 0.55);
+  box-shadow: inset 0 1px 2px rgba(255, 236, 185, 0.5);
+}
+
+/* الجيب المفتوح */
+.open-pocket-container {
+  position: relative;
+  width: 295px;
+  height: 225px;
+  margin: 0 auto;
+}
+
+.open-pocket-back {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 155px;
+  background: #dfc9a6;
+  border-radius: 2px;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.polaroid-in-pocket {
+  position: absolute;
+  width: 122px;
+  background: #ffffff;
+  padding: 7px 7px 20px 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  transition: transform 0.35s ease, z-index 0.1s;
+}
+
+.polaroid-in-pocket:hover {
+  transform: translateY(-10px) scale(1.05) rotate(0deg) !important;
+  z-index: 10 !important;
+}
+
+.polaroid-left {
+  bottom: 42px;
+  left: 20px;
+  transform: rotate(-9deg);
+  z-index: 2;
+}
+
+.polaroid-right {
+  bottom: 40px;
+  right: 20px;
+  transform: rotate(7deg);
+  z-index: 3;
+}
+
+.open-pocket-front {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 125px;
+  background: linear-gradient(180deg, #f3e4c8 0%, #ead6b3 100%);
+  clip-path: polygon(0 0, 50% 18%, 100% 0, 100% 100%, 0 100%);
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.15);
+  z-index: 4;
+}
+
+/* زر I LOVE U */
+.love-pill-btn {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(247, 241, 227, 0.16);
+  color: rgba(247, 241, 227, 0.9);
+  letter-spacing: 0.28em;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.love-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ورقة الرسالة + الخط الذهبي الواضح */
+.letter-paper-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 315px;
+  margin: 0 auto;
+}
+
+.letter-paper-bg {
+  position: absolute;
+  inset: 0;
+  background: #f5efe2;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(218, 204, 178, 0.45), transparent 60%);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.55),
+    inset 0 0 25px rgba(175, 152, 115, 0.25);
+  filter: url(#deckle-edge);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+.letter-paper-content {
+  position: relative;
+  z-index: 1;
+  padding: 46px 24px 36px 24px;
+}
+
+.gold-letter-heading {
+  color: #8f6314;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  font-weight: 700;
+}
+
+.gold-letter-body {
+  color: #8a5e10;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+}
+
+/* الختم القلبي الأحمر */
+.heart-wax-seal {
+  position: relative;
+  width: 68px;
+  height: 64px;
+  margin: 0 auto -30px auto;
+  z-index: 10;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+
+/* صور البولارويد في المعرض */
+.gallery-polaroid {
+  background: #ffffff;
+  padding: 8px 8px 22px 8px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-polaroid:hover {
+  transform: scale(1.04) rotate(0deg) !important;
+  z-index: 15;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-section {
+  animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  animation: riseHeart 2.4s ease-out forwards;
+}
+
+@keyframes riseHeart {
+  0% { opacity: 1; transform: translateY(0) scale(0.7); }
+  100% { opacity: 0; transform: translateY(-180px) scale(1.35); }
+}
